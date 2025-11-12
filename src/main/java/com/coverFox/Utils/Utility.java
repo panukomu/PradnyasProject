@@ -7,6 +7,7 @@ import java.util.Properties;
 
 import javax.swing.text.html.parser.Element;
 
+import org.apache.poi.EncryptedDocumentException;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
@@ -16,8 +17,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
-import com.coverFox.pages.EncryptedDocummentExpectation;
 
 public class Utility {
 	public static void scrollIntoView(WebDriver driver,WebElement webElement) {
@@ -32,7 +31,7 @@ public class Utility {
 		System.out.println("waiting  for elelment for"+ waitTime);
 	}
 	
-	public static String readDataFromExcel(String sheetName,int row,int cell) throws EncryptedDocummentExpectation,IOException{
+	public static String readDataFromExcel(String sheetName,int row,int cell) throws EncryptedDocumentException,IOException{
 		FileInputStream myFile= new FileInputStream("C:\\Users\\91808\\Desktop\\textData.xlsx");
 		Sheet mySheet= WorkbookFactory.create(myFile).getSheet(sheetName);
 		String testData= mySheet.getRow(row).getCell(cell).getStringCellValue();
@@ -42,7 +41,7 @@ public class Utility {
 	
 	 public static String readDataFromPropertiesFile(String key) throws IOException{
 		 Properties properties=new Properties();
-		 FileInputStream myFile= new FileInputStream("C:\\Users\\91808\\eclipse-workspace\\31stMay_BDD_coverfox1\\src\\main\\resources\\config\\config.properties");
+		 FileInputStream myFile= new FileInputStream("G:\\Software Testing\\GIT Practice\\PradnyasProject\\src\\main\\resources\\config\\config.properties");
 		 properties.load(myFile);
 		 String value=properties.getProperty(key);
 		 System.out.println("reading"+ key+"and value is"+value);
