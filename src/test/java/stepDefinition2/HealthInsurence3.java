@@ -2,6 +2,7 @@ package stepDefinition2;
 
 import java.io.IOException;
 
+import org.apache.poi.EncryptedDocumentException;
 import org.testng.Assert;
 import org.testng.Reporter;
 
@@ -10,7 +11,6 @@ import com.coverFox.pages.CoverFoxAddressDetailspages;
 import com.coverFox.pages.CoverFoxHomePage;
 import com.coverFox.pages.CoverFoxMemberDetailsPage;
 import com.coverFox.pages.CoverFoxResultsPage;
-import com.coverFox.pages.EncryptedDocummentExpectation;
 import com.coverFox.pages.coverFoxHealthPlanPage;
 
 import io.cucumber.java.en.Given;
@@ -41,20 +41,20 @@ public class HealthInsurence3 {
 		coverFoxHealthPlanPage.clickOnnextbutton();
 	}
 	@When("I provide age as {string} and click on next button")
-	public void i_provide_age_as_and_i_click_on_next_button(String age) throws EncryptedDocummentExpectation,IOException,InterruptedException{
+	public void i_provide_age_as_and_i_click_on_next_button(String age) throws EncryptedDocumentException,IOException,InterruptedException{
 		Thread.sleep(3000);
 		System.out.println("I provide age as"+ age +" and click on next button");
 		coverFoxMemberDetailsPage.handleAgeDropDown(age);
 		coverFoxMemberDetailsPage.clickOnNextButton();
 	}
 	@When("I enter pincode as {string},mobileNumber as {string} and click on continue button")
-	public void i_enter_pincode_as_mobile_number_as_and_click_on_continue_button(String pincode, String mobilenum)throws EncryptedDocummentExpectation,IOException,InterruptedException{
+	public void i_enter_pincode_as_mobile_number_as_and_click_on_continue_button(String pincode, String mobilenum)throws EncryptedDocumentException,IOException,InterruptedException{
 		Thread.sleep(3000);	
 		System.out.println("I enter pincode as"+ pincode +"mobileNumber as " + mobilenum + " click on continue button");
 		coverFoxAddressDetailspages.enterpinCode(pincode);
 		coverFoxAddressDetailspages.enterMobNum(mobilenum);
 		coverFoxAddressDetailspages.clickOnContinueButton();
-	Assert.fail();
+	//Assert.fail();
 	}
 		
 	@Then("I got matching health Insurance Plans should be displyed as {string}")
@@ -63,6 +63,8 @@ public class HealthInsurence3 {
 		System.out.println("I got matching health Insurance Plans should be displyed as " + results +"");
 		String actualResults= coverFoxResultsPage.getmatchingResultNumber();
 		Reporter.log("actual result is"+actualResults,true);
+		
+		Reporter.log("Changes by Sagar", true);
 	}
 
 
