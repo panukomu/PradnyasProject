@@ -23,4 +23,4 @@ Scenario: TC03:  To validates coverfox bike insurence
 When I click on bikeInsurence button
 And I provide valid RTO number and click on view quotes button
 And I provide valid details and click on view quotes button
-Then I should get plan details
+Then I should get these plan details
